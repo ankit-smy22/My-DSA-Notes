@@ -1,0 +1,78 @@
+class Solution {
+  public:
+    vector<int> dp;
+    
+    int solve(int n){
+        if(n==0) return 1;
+        
+        if(n<0) return 0;
+        
+        if(dp[n]!=-1) return dp[n];
+        
+        int oneStep=solve(n-1);
+        
+        int twoStep=solve(n-2);
+        
+        return dp[n]=oneStep+twoStep;
+    }
+    
+    int countWays(int n) {
+        //approach 1 -> recur
+        //TC=O(2^n).   SC=O(n+1) (recur stack space + dp)
+        //return solve(n);
+        
+        
+        //approach 2 -> recur + memo
+        //TC=O(n).   SC=O(n+n) (recur stack space + dp)
+        // dp.assign(n+1,-1);
+        
+        // return solve(n);
+        
+        
+        
+        
+        //approach 3 -> bottom up
+        //TC=O(n).   SC=O(1+n) (recur stack space + dp)
+        // vector<int> dp(n+1,-1);
+        
+        // for(int i=0;i<=n;i++){
+        //     if(i==0) {
+        //         dp[i]=1;
+        //         continue;
+        //     }
+            
+        //     int oneStep=((i-1)>=0 ? dp[i-1] : 0);
+            
+        //     int twoStep=((i-2)>=0 ? dp[i-2] : 0);
+            
+        //     dp[i]=oneStep+twoStep;
+        // }
+        
+        // return dp[n];
+        
+        
+        
+        
+        
+        
+        //approach 4 -> space optimized
+        //TC=O(n).   SC=O(1+1) (recur stack space + dp)
+        int prev1,prev2,curr;
+        
+        //prev1=two step....prev2=one step
+        
+        for(int i=0;i<=n;i++){
+            if(i==0) {
+                prev1=0;
+                prev2=1;
+                continue;
+            }
+            
+            curr=prev2+prev1;
+            prev1=prev2;
+            prev2=curr;
+        }
+        
+        return curr;
+    }
+};
