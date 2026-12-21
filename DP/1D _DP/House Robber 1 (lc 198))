@@ -47,7 +47,7 @@ public:
         //approach 3 -> bottom up
         //TC=O(n).    SC=O(1 + n). (recur stack space + dp)
         //dp[idx] -> max stolen money from house 0 to till idx
-        // vector<int> dp(n,0); //1 based indexing
+        // vector<int> dp(n,0);
 
         // for(int idx=0;idx<n;idx++){
         //     if(idx==0) {
