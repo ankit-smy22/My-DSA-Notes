@@ -1,0 +1,102 @@
+class Solution {
+  public:
+    int n;
+    
+    vector<int> dp;
+    
+    int solve(vector<int>& height,int idx){
+        if(idx<=0) return 0;
+        
+        if(dp[idx]!=-1) return dp[idx];
+        
+        int one_Step=abs(height[idx]-height[idx-1]) + solve(height,idx-1);
+        
+        int two_Step=INT_MAX;
+        if(idx>=2) {
+            two_Step=abs(height[idx]-height[idx-2]) + solve(height,idx-2);   
+        }
+        
+        return dp[idx]=min(one_Step,two_Step);
+    }
+    
+    int minCost(vector<int>& height) {
+        n=height.size();
+        
+        
+        //approach 1 -> recur
+        //TC=O(2^n).     SC=O(n+1)  (recur stack space + dp)
+        //solve(height,idx) -> give me the min cost to reach
+        //to 0th step from idx (current step)
+        //return solve(height,n-1);
+        
+        
+        
+        
+        
+        //approach 2 -> recur + memo
+        //TC=O(n).     SC=O(n+n)  (recur stack space + dp)
+        //solve(height,idx) -> give me the min cost to reach
+        //to 0th step from idx (current step)
+        // dp.assign(n,-1);
+        
+        // return solve(height,n-1);
+        
+        
+        
+        
+        
+        
+        
+        //approach 3 -> bottom up
+        //TC=O(n).     SC=O(1+n)  (recur stack space + dp)
+        //dp[idx] -> min cost to reach to idx from 0th step...
+        // vector<int> dp(n,0);
+        
+        // for(int idx=0;idx<n;idx++){
+        //     if(idx==0) {
+        //         dp[idx]=0;
+        //         continue;
+        //     }
+            
+        //     int one_Step=abs(height[idx]-height[idx-1]) + dp[idx-1];
+            
+        //     int two_Step=(idx>=2 ? abs(height[idx]-height[idx-2]) + dp[idx-2] : INT_MAX);
+            
+        //     dp[idx]=min(one_Step,two_Step);
+        // }
+        
+        // return dp[n-1];
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        //approach 4 -> space optimized
+        //TC=O(n).     SC=O(1+1)  (recur stack space + dp)
+        int prev1,prev2,curr;
+        
+        for(int idx=0;idx<n;idx++){
+            if(idx==0) {
+                prev1=0;
+                prev2=0;
+                continue;
+            }
+            
+            int one_Step=abs(height[idx]-height[idx-1]) + prev2;
+            
+            int two_Step=(idx>=2 ? abs(height[idx]-height[idx-2]) + prev1 : INT_MAX);
+            
+            curr=min(one_Step,two_Step);
+            
+            
+            prev1=prev2;
+            prev2=curr;
+        }
+        
+        return prev2;
+    }
+};
