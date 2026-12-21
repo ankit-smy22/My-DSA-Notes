@@ -1,0 +1,148 @@
+class Solution {
+public:
+    int n;
+
+    vector<int> dp;
+
+    int solve(vector<int>& nums,int start,int idx){
+        if(idx<start) return 0;
+
+        if(dp[idx]!=-1) return dp[idx];
+
+        int take=nums[idx] + solve(nums,start,idx-2);
+
+        int not_Take=solve(nums,start,idx-1);
+
+        return dp[idx]=max(take,not_Take);
+    }
+    
+    int rob(vector<int>& nums) {
+        n=nums.size();
+
+        if(n==1) return nums[0];
+
+
+        //approach 1 -> recur
+        //TC=O(2^n).    SC=O(n + n). (recur stack space + dp)
+        //solve(nums,idx) -> tell me max money burglar can
+        //steal from house 0 to till idx (current house)
+        // int zero_To_n_2=solve(nums,0,n-2);
+
+        // int first_To_n_1=solve(nums,1,n-1);
+
+        // return max(zero_To_n_2,first_To_n_1);
+
+
+
+        //approach 2 -> recur + memo
+        //TC=O(n).    SC=O(n + n). (recur stack space + dp)
+        //solve(nums,idx) -> tell me max money burglar can
+        //steal from house 0 to till idx (current house)
+        // dp.assign(n,-1);
+
+        // int zero_To_n_2=solve(nums,0,n-2);
+
+        // dp.assign(n,-1);
+
+        // int first_To_n_1=solve(nums,1,n-1);
+
+        // return max(zero_To_n_2,first_To_n_1);
+
+
+
+
+
+
+        //approach 3 -> bottom up
+        //TC=O(n).    SC=O(1 + n). (recur stack space + dp)
+        //dp[idx] -> max stolen money from house 0 to till idx
+        //dp[0]=nums[0] -> max stolen money from house 0
+        // vector<int> dp(n,0);
+
+        // for(int idx=0;idx<=n-2;idx++){
+        //     if(idx==0) {
+        //         dp[0]=nums[0];
+        //         continue;
+        //     }
+            
+        //     int take=nums[idx] + (idx>=2 ? dp[idx-2] : 0);
+
+        //     int not_Take=dp[idx-1];
+
+        //     dp[idx]=max(take,not_Take);
+        // }
+
+        // int ans1=dp[n-2];
+
+        // dp.assign(n,0);
+
+        // for(int idx=1;idx<=n-1;idx++){
+        //     if(idx==1) {
+        //         dp[1]=nums[1];
+        //         continue;
+        //     }
+            
+        //     int take=nums[idx] + (idx>=2 ? dp[idx-2] : 0);
+
+        //     int not_Take=dp[idx-1];
+
+        //     dp[idx]=max(take,not_Take);
+        // }
+
+        // int ans2=dp[n-1];
+
+        // return max(ans1,ans2);
+
+
+
+
+
+
+
+
+
+        //approach 4 -> space optimized
+        //TC=O(n).    SC=O(1 + 1). (recur stack space + dp)
+        int prev1,prev2,curr;
+
+        for(int idx=0;idx<=n-2;idx++){
+            if(idx==0) {
+                prev1=0;
+                prev2=nums[0];
+                continue;
+            }
+            
+            int take=nums[idx] + prev1;
+
+            int not_Take=prev2;
+
+            curr=max(take,not_Take);
+
+            prev1=prev2;
+            prev2=curr;
+        }
+
+        int ans1=prev2;
+
+        for(int idx=1;idx<=n-1;idx++){
+            if(idx==1) {
+                prev1=0;
+                prev2=nums[1];
+                continue;
+            }
+            
+            int take=nums[idx] + prev1;
+
+            int not_Take=prev2;
+
+            curr=max(take,not_Take);
+
+            prev1=prev2;
+            prev2=curr;
+        }
+
+        int ans2=prev2;
+
+        return max(ans1,ans2);
+    }
+};
