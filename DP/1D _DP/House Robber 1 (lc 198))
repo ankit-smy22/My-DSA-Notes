@@ -1,0 +1,96 @@
+class Solution {
+public:
+    int n;
+
+    vector<int> dp;
+
+    int solve(vector<int>& nums,int idx){
+        if(idx<0) return 0;
+
+        if(dp[idx]!=-1) return dp[idx];
+
+        int take=nums[idx] + solve(nums,idx-2);
+
+        int not_Take=solve(nums,idx-1);
+
+        return dp[idx]=max(take,not_Take);
+    }
+    
+    int rob(vector<int>& nums) {
+        n=nums.size();
+
+
+
+        //approach 1 -> recur
+        //TC=O(2^n).    SC=O(n + n). (recur stack space + dp)
+        //solve(nums,idx) -> tell me max money burglar can
+        //steal from house 0 to till idx (current house)
+        //return solve(nums,n-1);
+
+
+
+
+
+        //approach 2 -> recur + memo
+        //TC=O(n).    SC=O(n + n). (recur stack space + dp)
+        //solve(nums,idx) -> tell me max money burglar can
+        //steal from house 0 to till idx (current house)
+        // dp.assign(n,-1);
+
+        // return solve(nums,n-1);
+
+
+
+
+
+
+        //approach 3 -> bottom up
+        //TC=O(n).    SC=O(1 + n). (recur stack space + dp)
+        //dp[idx] -> max stolen money from house 0 to till idx
+        // vector<int> dp(n,0); //1 based indexing
+
+        // for(int idx=0;idx<n;idx++){
+        //     if(idx==0) {
+        //         dp[idx]=nums[0];
+        //         continue;
+        //     }
+            
+        //     int take=nums[idx] + (idx>=2 ? dp[idx-2] : 0);
+
+        //     int not_Take=dp[idx-1];
+
+        //     dp[idx]=max(take,not_Take);
+        // }
+
+        // return dp[n-1];
+
+
+
+
+
+
+
+        //approach 4 -> space optimized
+        //TC=O(n).    SC=O(1 + 1). (recur stack space + dp)
+        int prev1,prev2,curr;
+
+        for(int idx=0;idx<n;idx++){
+            if(idx==0) {
+                prev1=0;
+                prev2=nums[0];
+                continue;
+            }
+            
+            int take=nums[idx] + prev1;
+
+            int not_Take=prev2;
+
+            curr=max(take,not_Take);
+
+            prev1=prev2;
+            prev2=curr;
+        }
+
+        return prev2;
+    }
+};
