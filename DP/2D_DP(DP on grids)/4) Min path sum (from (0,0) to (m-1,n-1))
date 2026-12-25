@@ -4,6 +4,8 @@ i.e. ('M' - 1, 'N' - 1) which minimizes the sum of the cost of all the numbers a
 the minimum sum of that path.
 Note: You can only move down or right at any point in time. */
 
+//fixed starting point & fixed ending point...
+
 
 #include <bits/stdc++.h>
 using namespace std;
