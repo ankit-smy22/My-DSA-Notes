@@ -1,0 +1,136 @@
+//variable starting point & variable ending point...
+
+typedef long long ll;
+
+int n;
+
+vector<vector<int>> dp;
+
+vector<vector<bool>> visited;
+
+ll solve(vector<vector<int>>& matrix,int r,int c){
+    if(c<0 || c>=n) return 1e9;
+
+    if(r==0) return matrix[r][c];
+
+    if(visited[r][c]) return dp[r][c];
+
+    ll down_diagLeft= matrix[r][c] + solve(matrix,r-1,c-1);
+
+    ll down= matrix[r][c] + solve(matrix,r-1,c);
+
+    ll down_diagRight= matrix[r][c] + solve(matrix,r-1,c+1);
+
+    visited[r][c]=1;
+
+    return dp[r][c]=min({down_diagLeft,down,down_diagRight});
+}
+
+class Solution {
+public:
+    int minFallingPathSum(vector<vector<int>>& matrix) {
+        n=matrix.size();
+
+
+
+
+
+        //approach 1 -> recur
+        //TC=O(n x 3^n).    SC=O(n + 1). (recur stack space + dp)
+        // ll minFallingPathSum=INT_MAX;
+
+        // for(int c=0;c<n;c++){
+        //     minFallingPathSum=min(minFallingPathSum,solve(matrix,n-1,c));
+        // }
+
+        // return (int)minFallingPathSum;
+
+
+
+
+
+
+        //approach 2 -> recur + memo
+        //TC=O(nxn).    SC=O(n + nxn). (recur stack space + dp)
+        // ll minFallingPathSum=INT_MAX;
+
+        // dp.assign(n,vector<int>(n));
+
+        // visited.assign(n,vector<bool>(n,0));
+
+        // for(int c=0;c<n;c++){
+        //     minFallingPathSum=min(minFallingPathSum,solve(matrix,n-1,c));
+        // }
+
+        // return (int)minFallingPathSum;
+
+
+
+
+
+
+
+
+
+        //approach 3 -> bottom up
+        //TC=O(nxn).    SC=O(1 + nxn). (recur stack space + dp)
+        // vector<vector<int>> dp(n,vector<int>(n,0));
+
+        // for(int r=0;r<n;r++){
+        //     for(int c=0;c<n;c++){
+        //         if(r==0) {
+        //             dp[r][c]=matrix[r][c];
+        //         }
+
+        //         else {
+        //             int down_diagLeft= matrix[r][c] + (c>=1 ? dp[r-1][c-1] : 1e9);
+
+        //             int down= matrix[r][c] + dp[r-1][c];
+
+        //             int down_diagRight= matrix[r][c] + (c<=n-2 ? dp[r-1][c+1] : 1e9);
+
+        //             dp[r][c]=min({down_diagLeft,down,down_diagRight});
+        //         }
+        //     }
+        // }
+
+        // int minFallingPathSum=*min_element(dp[n-1].begin(),dp[n-1].end());
+
+        // return minFallingPathSum;
+
+
+
+
+
+
+
+
+        //approach 4 -> space optimization
+        //TC=O(nxn).    SC=O(1 + n). (recur stack space + dp)
+        vector<int> prev(n,0),curr(n,0);
+
+        for(int r=0;r<n;r++){
+            for(int c=0;c<n;c++){
+                if(r==0) {
+                    curr[c]=matrix[r][c];
+                }
+
+                else {
+                    int down_diagLeft= matrix[r][c] + (c>=1 ? prev[c-1] : 1e9);
+
+                    int down= matrix[r][c] + prev[c];
+
+                    int down_diagRight= matrix[r][c] + (c<=n-2 ? prev[c+1] : 1e9);
+
+                    curr[c]=min({down_diagLeft,down,down_diagRight});
+                }
+            }
+
+            prev=curr;
+        }
+
+        int minFallingPathSum=*min_element(prev.begin(),prev.end());
+
+        return minFallingPathSum;
+    }
+};
