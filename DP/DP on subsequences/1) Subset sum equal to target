@@ -64,8 +64,10 @@ class Solution {
         // for(int i=0;i<n;i++){
         //     for(int j=0;j<=target;j++){
         //         if(i==0) {
-        //             dp[0][arr[0]]=1;
-        //             continue;
+        //            if(target>=arr[0]){
+        //                curr[arr[0]]=1;   
+        //            }
+        //            continue;
         //         }
                 
         //         int take=(j<arr[i] ? 0 : dp[i-1][j-arr[i]]);
@@ -98,7 +100,9 @@ class Solution {
         for(int i=0;i<n;i++){
             for(int j=0;j<=target;j++){
                 if(i==0) {
-                    curr[arr[0]]=1;
+                    if(target>=arr[0]){
+                        curr[arr[0]]=1;   
+                    }
                     continue;
                 }
                 
