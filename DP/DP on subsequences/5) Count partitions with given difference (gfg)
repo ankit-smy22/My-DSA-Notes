@@ -1,0 +1,151 @@
+class Solution {
+  public:
+    int mod=1e9+7;
+
+    vector<vector<int>> dp;
+
+    int solve(vector<int>& arr,int idx,int target){
+        if(idx==0) {
+            if(target==0 && arr[0]==0) return 2;
+
+            if(target==0 || target==arr[0]) return 1;
+
+            return 0;
+        }
+
+        if(dp[idx][target]!=-1) return dp[idx][target];
+
+        int take=0;
+        if (arr[idx]<=target) take=solve(arr,idx-1,target-arr[idx]);
+
+        int not_Take=solve(arr,idx-1,target);
+
+        return dp[idx][target]=take+not_Take;
+    }
+
+
+    int countPartitions(vector<int>& arr, int diff) {
+        int n=arr.size(),totalSum=0;
+
+        for(int val : arr) {
+            totalSum+=val;
+        }
+        
+        //This is for the if condition, inside if condition
+        //there are two condition with or in between. The first
+        //condition is that totalSum minus d. If that becomes
+        //negative, return a false. Means, sum S1 was the sum
+        //of first partition. S2 was the sum of the second partition.
+        //And S1 minus S2 should be equal to D, where S1 is greater than
+        //or equal to S2. Now, we have replaced S1 by
+        //totalSum minus S2. And hence S2 boils down to
+        //totalSum minus D by 2. And we have integer
+        //numbers in array. We have integer numbers from 0 to whatever
+        //number, whatever constraint is given. So its sum can't be negative.
+        //All the numbers are non-negative numbers. So its sum
+        //can't be negative. Hence S2 which is equal to totalSum minus D
+        //by 2 can't be negative. So if that becomes negative, return a false.
+        //Now the second condition was totalSum minus D by 2. If that becomes fractional.
+        //S2 was totalSum minus D by 2. S2 represents the sum of the second partition.
+        //And it cannot become
+        //fractional because all the numbers were integers in the array. Hence if it is odd,
+        //if totalSum minus D is odd, and if you divide by 2, it becomes a fractional number.
+        //and sum S2 cannot become frational
+        //Hence if it is odd, return false
+        
+        if((totalSum-diff)<0 || (totalSum-diff)%2!=0) return 0;
+        
+        int target=(totalSum-diff)/2;
+
+
+
+
+        //approach 1 -> recur
+        //solve(idx,target) -> from 0 to idx how many
+        //subsets r their which will give a sum==target.
+        //TC=O(2^n)     SC=O(n+1) (recur stack space + dp)
+        //return solve(arr,n-1,target);
+
+
+
+
+
+
+
+
+
+        //approach 2 -> recur + memo
+        //solve(idx,target) -> from 0 to idx how many
+        //subsets r their which will give a sum==target.
+        //TC=O(n x target)     SC=O(n + n x target) (recur stack space + dp)
+        // dp.assign(n,vector<int> (target+1,-1)); 
+
+        // return solve(arr,n-1,target);
+
+
+
+
+
+
+
+
+
+        //approach 3 -> bottom up
+        //dp[idx][target] -> from 0 to idx how many
+        //subsets r their which will give a sum==target.
+        //TC=O(n x target)     SC=O(1 + n x target) (recur stack space + dp)
+        // vector<vector<int>> dp(n,vector<int> (target+1,0));
+
+        // if(arr[0]==0) dp[0][0]=2;
+        // else dp[0][0]=1;
+
+        // if(arr[0]!=0 && arr[0]<=target) dp[0][arr[0]]=1;
+
+        // for(int i=1;i<n;i++){
+        //     for(int j=0;j<=target;j++){
+
+        //         int take=0;
+        //         if(arr[i]<=j) take=dp[i-1][j-arr[i]];
+
+        //         int not_Take=dp[i-1][j];
+
+        //         dp[i][j]=(take+not_Take)%mod;
+        //     }
+        // }
+
+        // return dp[n-1][target];
+
+
+
+
+
+
+
+
+
+        //approach 4 -> space optimized
+        //TC=O(n x target)     SC=O(1 + target) (recur stack space + dp)
+        vector<int> prev(target+1,0),curr(target+1,0);
+
+        if(arr[0]==0) prev[0]=2;
+        else prev[0]=1;
+
+        if(arr[0]!=0 && arr[0]<=target) prev[arr[0]]=1;
+
+        for(int i=1;i<n;i++){
+            for(int j=0;j<=target;j++){
+
+                int take=0;
+                if(arr[i]<=j) take=prev[j-arr[i]];
+
+                int not_Take=prev[j];
+
+                curr[j]=(take+not_Take)%mod;
+            }
+
+            prev=curr;
+        }
+
+        return prev[target];
+    }
+};
