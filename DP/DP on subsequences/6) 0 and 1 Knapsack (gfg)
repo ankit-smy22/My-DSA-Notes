@@ -1,0 +1,142 @@
+class Solution {
+  public:
+    vector<vector<int>> dp;
+    
+    int solve(int W,vector<int> &val,vector<int> &wt,int idx){
+        if(W==0) return 0;
+        
+        if(idx==0) return (wt[0]<=W ? val[0] : 0);
+        
+        if(dp[idx][W]!=-1) return dp[idx][W];
+        
+        int take=-1e9;
+        if(wt[idx]<=W) take=val[idx]+solve(W-wt[idx],val,wt,idx-1);
+        
+        int not_Take=solve(W,val,wt,idx-1);
+        
+        return dp[idx][W]=max(take,not_Take);
+    }
+    
+    int knapsack(int W, vector<int> &val, vector<int> &wt) {
+        int n=val.size();
+        
+        
+        
+        
+        //approach 1 -> recur
+        //TC=O(2^n).   SC=O(n + 1) (recur stack space + dp)
+        //solve(W,val,wt,idx) -> means tell me max item
+        //value which has a total weight<=W from 0 to idx
+        //return solve(W,val,wt,n-1);
+        
+        
+        
+        
+        
+        
+        
+        //approach 2 -> recur + memo
+        //TC=O(n x W).   SC=O(n + n x W) (recur stack space + dp)
+        //solve(W,val,wt,idx) -> means tell me max item
+        //value which has a total weight<=W from 0 to idx
+        // dp.assign(n,vector<int> (W+1,-1));
+        
+        // return solve(W,val,wt,n-1);
+        
+        
+        
+        
+        
+        
+        
+        
+        //approach 3 -> bottom up
+        //TC=O(n x W).   SC=O(1 + n x W) (recur stack space + dp)
+        //dp[idx][W]-> means tell me max item
+        //value which has a total weight<=W from 0 to idx
+        // vector<vector<int>> dp(n,vector<int> (W+1,0));
+        
+        // for(int j=wt[0];j<=W;j++){
+        //     dp[0][j]=val[0];
+        // }
+        
+        // for(int i=1;i<n;i++){
+        //     for(int j=0;j<=W;j++){
+                
+        //         int take=-1e9;
+        //         if(wt[i]<=j) take=val[i]+dp[i-1][j-wt[i]];
+                
+        //         int not_Take=dp[i-1][j];
+                
+        //         dp[i][j]=max(take,not_Take);
+        //     }
+        // }
+        
+        // return dp[n-1][W];
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        //approach 4 -> space optimized
+        //TC=O(n x W).   SC=O(1 + W) (recur stack space + dp)
+        // vector<int> prev(W+1,0),curr(W+1,0);
+        
+        // for(int j=wt[0];j<=W;j++){
+        //     prev[j]=val[0];
+        // }
+        
+        // for(int i=1;i<n;i++){
+        //     for(int j=0;j<=W;j++){
+                
+        //         int take=-1e9;
+        //         if(wt[i]<=j) take=val[i]+prev[j-wt[i]];
+                
+        //         int not_Take=prev[j];
+                
+        //         curr[j]=max(take,not_Take);
+        //     }
+            
+        //     prev=curr;
+        // }
+        
+        // return prev[W];
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        //approach 4 -> super space optimized (single 1d array req)
+        //TC=O(n x W).   SC=O(1 + W) (recur stack space + dp)
+        vector<int> prev(W+1,0);
+        
+        for(int j=wt[0];j<=W;j++){
+            prev[j]=val[0];
+        }
+        
+        for(int i=1;i<n;i++){
+            for(int j=W;j>=0;j--){
+                
+                int take=-1e9;
+                if(wt[i]<=j) take=val[i]+prev[j-wt[i]];
+                
+                int not_Take=prev[j];
+                
+                prev[j]=max(take,not_Take);
+            }
+        }
+        
+        return prev[W];
+    }
+};
