@@ -1,0 +1,168 @@
+class Solution {
+  public:
+    vector<vector<int>> dp;
+    
+    int solve(vector<int> &price,int currRodLen,int totalLen,int idx){
+        if(idx==0) {
+            return (1<=totalLen ? (totalLen/1)*price[0] : 0);
+        }
+        
+        if(dp[idx][totalLen]!=-1) return dp[idx][totalLen];
+        
+        int take=0;
+        if(currRodLen<=totalLen) {
+            take=price[idx]+solve(price,currRodLen,totalLen-currRodLen,idx);
+        }
+        
+        int not_Take=solve(price,currRodLen-1,totalLen,idx-1);
+        
+        return dp[idx][totalLen]=max(take,not_Take);
+    }
+    
+    int cutRod(vector<int> &price) {
+        int n=price.size();
+        
+        
+        //approach 1 -> recur
+        //TC>O(2^n).     SC>O(n + 1) (recur stack space + dp)
+        //solve(price,currRodLen,totalLen-currRodLen,idx) -> it gives the 
+        //max value one can get by cutting the rod from 0 to idx
+        //of rod length <=(totalLen-currRodLen).
+        // //return solve(val,wt,W,idx)
+        //return solve(price,n,n,n-1);
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        //approach 2 -> recur + memo
+        //TC=O(n x n).     SC=O(n + n x n) (recur stack space + dp)
+        //solve(price,currRodLen,totalLen-currRodLen,idx) -> it gives the 
+        //max value one can get by cutting the rod from 0 to idx
+        //of rod length <=(totalLen-currRodLen).
+        //return solve(val,wt,W,idx)
+        // dp.assign(n,vector<int>(n+1,-1));
+        
+        // return solve(price,n,n,n-1);
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        //approach 3 -> bottom up
+        //TC=O(n x n).     SC=O(1 + n x n) (recur stack space + dp)
+        //dp[idx][totalLen] -> it gives the 
+        //max value one can get by cutting the rod from 0 to idx
+        //of rod length <=(totalLen-currRodLen).
+        // vector<vector<int>> dp(n,vector<int>(n+1,0));
+        
+        // for(int j=0;j<=n;j++){
+        //     dp[0][j]=(1<=j ? (j/1)*price[0] : 0);
+        // }
+        
+        // for(int i=1;i<n;i++){
+        //     for(int j=0;j<=n;j++){
+                
+        //         int take=0;
+        //         if((i+1)<=j) take=price[i]+dp[i][j-(i+1)];
+                
+        //         int not_Take=dp[i-1][j];
+                
+        //         dp[i][j]=max(take,not_Take);
+        //     }
+        // }
+        
+        // return dp[n-1][n];
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        //approach 4 -> space optimized(2d)
+        //TC=O(n x n).     SC=O(1 + n) (recur stack space + dp)
+        //dp[idx][totalLen] -> it gives the 
+        //max value one can get by cutting the rod from 0 to idx
+        //of rod length <=(totalLen-currRodLen).
+        // vector<int> prev(n+1,0),curr(n+1,0);
+        
+        // for(int j=0;j<=n;j++){
+        //     prev[j]=(1<=j ? (j/1)*price[0] : 0);
+        // }
+        
+        // for(int i=1;i<n;i++){
+        //     for(int j=0;j<=n;j++){
+                
+        //         int take=0;
+        //         if((i+1)<=j) take=price[i]+curr[j-(i+1)];
+                
+        //         int not_Take=prev[j];
+                
+        //         curr[j]=max(take,not_Take);
+        //     }
+            
+        //     prev=curr;
+        // }
+        
+        // return prev[n];
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        //approach 5 -> super space optimized(1d)
+        //TC=O(n x n).     SC=O(1 + n) (recur stack space + dp)
+        //dp[idx][totalLen] -> it gives the 
+        //max value one can get by cutting the rod from 0 to idx
+        //of rod length <=(totalLen-currRodLen).
+        vector<int> prev(n+1,0);
+        
+        for(int j=0;j<=n;j++){
+            prev[j]=(1<=j ? (j/1)*price[0] : 0);
+        }
+        
+        for(int i=1;i<n;i++){
+            for(int j=0;j<=n;j++){
+                
+                int take=0;
+                if((i+1)<=j) take=price[i]+prev[j-(i+1)];
+                
+                int not_Take=prev[j];
+                
+                prev[j]=max(take,not_Take);
+            }
+        }
+        
+        return prev[n];
+    }
+};
