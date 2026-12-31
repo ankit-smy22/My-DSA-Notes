@@ -117,7 +117,7 @@ class Solution {
         
         
         
-        //approach 4 -> super space optimized (single 1d array req)
+        //approach 5 -> super space optimized (single 1d array req)
         //TC=O(n x W).   SC=O(1 + W) (recur stack space + dp)
         vector<int> prev(W+1,0);
         
