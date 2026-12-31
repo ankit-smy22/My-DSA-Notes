@@ -1,0 +1,133 @@
+//same as 8) Coin Change - Count Ways (gfg)
+
+class Solution {
+public:
+    typedef long long ll;
+
+    vector<vector<ll>> dp;
+
+    ll solve(vector<int>& coins, int amount,int idx){
+        //if(amount==0) return 1;
+        
+        if(idx==0) return (amount%coins[0]==0 ? 1 : 0);
+
+        if(dp[idx][amount]!=-1) return dp[idx][amount];
+
+        ll take=0;
+        if(coins[idx]<=amount) take=solve(coins,amount-coins[idx],idx);
+
+        ll not_Take=solve(coins,amount,idx-1);
+
+        return dp[idx][amount]=take+not_Take;
+    }
+
+    int change(int amount, vector<int>& coins) {
+        int n=coins.size();
+
+
+
+
+        //approach 1 -> recur
+        //TC>2^n.    SC>(n + 1) (recur stack space + dp)
+        //solve(coins,amount,idx) -> it will give u the total no
+        //of ways in which coins should be chosen from 0 to idx
+        //to make up the given amount
+        // return (int)solve(coins,amount,n-1);
+
+
+
+
+
+
+
+
+
+
+
+
+        //approach 2 -> recur + memo
+        //TC=n x amount.    SC=(>n + n x amount) (recur stack space + dp)
+        //solve(coins,amount,idx) -> it will give u the total no
+        //of ways in which coins should be chosen from 0 to idx
+        //to make up the given amount
+        // dp.assign(n,vector<ll> (amount+1,-1));
+
+        // return (int)solve(coins,amount,n-1);
+
+
+
+
+
+
+
+
+
+
+
+
+        //approach 3 -> bottom up
+        //TC=n x amount.    SC=(1 + n x amount) (recur stack space + dp)
+        //dp[idx][amount] -> it will give u the total no
+        //of ways in which coins should be chosen from 0 to idx
+        //to make up the given amount
+        // vector<vector<ll>> dp(n,vector<ll> (amount+1,0));
+
+        // for(int j=0;j<=amount;j++){
+        //     if(j%coins[0]==0) {
+        //         dp[0][j]=1;
+        //     }
+        // }
+
+        // for(int i=1;i<n;i++){
+        //     for(int j=0;j<=amount;j++){
+
+        //         ll take=0;
+        //         if(coins[i]<=j) take=dp[i][j-coins[i]];
+
+        //         ll not_Take=dp[i-1][j];
+
+        //         dp[i][j]=take+not_Take;
+        //     }
+        // }
+
+        // return (int)dp[n-1][amount];
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //approach 4 -> space optimized
+        //TC=n x amount.    SC=(1 + amount) (recur stack space + dp)
+        vector<ll> prev(amount+1,0),curr(amount+1,0);
+
+        for(int j=0;j<=amount;j++){
+            if(j%coins[0]==0) {
+                prev[j]=1;
+            }
+        }
+
+        for(int i=1;i<n;i++){
+            for(int j=0;j<=amount;j++){
+
+                ll take=0;
+                if(coins[i]<=j) take=curr[j-coins[i]];
+
+                ll not_Take=prev[j];
+
+                curr[j]=take+not_Take;
+            }
+
+            prev=curr;
+        }
+
+        return (int)prev[amount];
+    }
+};
