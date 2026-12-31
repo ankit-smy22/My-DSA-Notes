@@ -1,0 +1,134 @@
+class Solution {
+public:
+    vector<vector<int>> dp;
+
+    int solve(vector<int>& coins, int amount,int idx){
+        if(idx==0) return (amount%coins[0]==0 ? amount/coins[0] : 1e9);
+
+        if(dp[idx][amount]!=-1) return dp[idx][amount];
+
+        int take=1e9;
+        if(coins[idx]<=amount) take= 1+solve(coins,amount-coins[idx],idx);
+
+        int not_Take=solve(coins,amount,idx-1);
+
+        return dp[idx][amount]=min(take,not_Take);
+    }
+    
+    int coinChange(vector<int>& coins, int amount) {
+        int n=coins.size();
+
+
+
+
+        //approach 1 -> recur
+        //TC>2^n.    SC>(n + 1) (recur stack space + dp)
+        //solve(coins,amount,idx) -> it will give u the min no
+        //of coins needed from 0 to idx to make up the given amount 
+        // int ans=solve(coins,amount,n-1);
+
+        // return (ans==1e9 ? -1 : ans);
+
+
+
+
+
+
+
+
+
+
+
+
+        //approach 2 -> recur + memo
+        //TC=n x amount.    SC=(>n + n x amount) (recur stack space + dp)
+        //solve(coins,amount,idx) -> it will give u the min no
+        //of coins needed from 0 to idx to make up the given amount 
+        // dp.assign(n,vector<int> (amount+1,-1));
+
+        // int ans=solve(coins,amount,n-1);
+
+        // return (ans==1e9 ? -1 : ans);
+
+
+
+
+
+
+
+
+
+
+
+
+        //approach 3 -> bottom up
+        //TC=n x amount.    SC=(1 + n x amount) (recur stack space + dp)
+        //dp[idx][amount] -> it will give u the min no of coins needed
+        //from 0 to idx to make up the given amount
+        // vector<vector<int>> dp(n,vector<int> (amount+1,1e9));
+
+        // for(int j=0;j<=amount;j++){
+        //     if(j%coins[0]==0) {
+        //         dp[0][j]=j/coins[0];
+        //     }
+        // }
+
+        // for(int i=1;i<n;i++){
+        //     for(int j=0;j<=amount;j++){
+
+        //         int take=1e9;
+        //         if(coins[i]<=j) take=1+dp[i][j-coins[i]];
+
+        //         int not_Take=dp[i-1][j];
+
+        //         dp[i][j]=min(take,not_Take);
+        //     }
+        // }
+
+        // int ans=dp[n-1][amount];
+
+        // return (ans==1e9 ? -1 : ans);
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //approach 4 -> space optimized
+        //TC=n x amount.    SC=(1 + amount) (recur stack space + dp)
+        //dp[idx][amount] -> it will give u the min no of coins needed
+        //from 0 to idx to make up the given amount
+        vector<int> prev(amount+1,1e9),curr(amount+1,1e9);
+
+        for(int j=0;j<=amount;j++){
+            if(j%coins[0]==0) {
+                prev[j]=j/coins[0];
+            }
+        }
+
+        for(int i=1;i<n;i++){
+            for(int j=0;j<=amount;j++){
+
+                int take=1e9;
+                if(coins[i]<=j) take=1+curr[j-coins[i]];
+
+                int not_Take=prev[j];
+
+                curr[j]=min(take,not_Take);
+            }
+
+            prev=curr;
+        }
+
+        int ans=prev[amount];
+
+        return (ans==1e9 ? -1 : ans);
+    }
+};
