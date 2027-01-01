@@ -1,0 +1,106 @@
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+        int n=nums.size();
+
+
+
+        //approach 1 -> bruteforce tareeka
+        //TC=O(n^3).    SC=O(1)
+        // int maxSum=-1e9;
+
+        // for(int i=0;i<n;i++){
+        //     for(int j=i;j<n;j++){
+
+        //         int sum=0;
+
+        //         for(int k=i;k<=j;k++){
+        //             sum+=nums[k];
+        //         }
+
+        //         maxSum=max(maxSum,sum);
+        //     }
+        // }
+
+        // return maxSum;
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //approach 2 -> better sol
+        //TC=O(n^2).    SC=O(1)
+        // int maxSum=-1e9;
+
+        // for(int i=0;i<n;i++){
+
+        //     int sum=0;
+
+        //     for(int j=i;j<n;j++){
+        //         sum+=nums[j];
+
+        //         maxSum=max(maxSum,sum);
+        //     }
+        // }
+
+        // return maxSum;
+
+
+
+
+
+
+
+
+
+
+
+        //approach 3 -> optimal sol (kadanes algo)
+        //TC=O(n).    SC=O(1)
+        int maxSum=-1e9,sum=0;
+
+        for(int i=0;i<n;i++){
+            if(sum<0) sum=0;
+
+            sum+=nums[i];
+
+            maxSum=max(maxSum,sum);
+        }
+
+        return maxSum;
+
+
+        //to print that max subarray ....
+        //TC=O(n + k) (find subarray + to print).    SC=O(1)
+        // int maxSum=-1e9,sum=0,strt=-1,end=-1,curr=-1;
+
+        // for(int i=0;i<n;i++){
+        //     if(sum<0) {
+        //         sum=0;
+        //         curr=i;
+        //     }
+
+        //     sum+=nums[i];
+
+        //     if(sum>maxSum) {
+        //         maxSum=sum;
+        //         strt=curr;
+        //         end=i;
+        //     }
+        // }
+
+        // for(int k=strt;k<=end;k++){
+        //     cout<<nums[k]<<" ";
+        // }
+
+        // cout<<"max Sum = "<<maxSum<<endl;
+    }
+};
