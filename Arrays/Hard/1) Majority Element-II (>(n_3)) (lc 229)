@@ -1,0 +1,99 @@
+class Solution {
+public:
+    vector<int> majorityElement(vector<int>& nums) {
+        int n=nums.size();
+
+        vector<int> ans;
+
+
+        //approach 1 -> bruteforce tareeka
+        //TC=O(n^2).   SC=O(1)
+        // for(int i=0;i<n;i++){
+
+        //     if(ans.size()==2) break;
+
+        //     if(find(ans.begin(),ans.end(),nums[i])!=ans.end()){
+        //         continue;
+        //     }
+
+        //     int cnt=0;
+
+        //     for(int j=0;j<n;j++){
+        //         if(nums[i]==nums[j]) cnt++;
+        //     }
+
+        //     if(cnt>(n/3)) ans.push_back(nums[i]);
+        // }
+
+        // return ans;
+
+
+
+
+
+
+
+
+
+
+
+        //approach 2 -> better sol
+        //unordered_map takes O(1) tym in avg and best case but in worst case it end up taking O(n)
+        //whereas ordered_map takes up to O(log n) tym in best, avg, worst case ...
+        //TC=O(n(1)) .   SC=O(n + 2) (map + ans vector)
+        unordered_map<int,int> freq;
+
+        for(int i=0;i<n;i++){
+            freq[nums[i]]++;
+
+            if(freq[nums[i]] > (n/3) && 
+                find(ans.begin(),ans.end(),nums[i])==ans.end()){
+                    ans.push_back(nums[i]);
+            }
+
+            if(ans.size()==2) break;
+        }
+
+        return ans;
+
+
+
+
+
+
+
+
+
+
+        //approach 3 -> optimal sol (moore's voting algo)
+        //if the problem specifies that their always
+        //exists a majority ele than no verification is req...
+        //TC=O(n + 1) (algo + verification).   SC=O(1)
+        // int ele,cnt=0;
+
+        // for(int i=0;i<n;i++){
+        //     if(cnt==0){
+        //         ele=nums[i];
+        //         cnt=1;
+        //     }
+
+        //     else if (ele==nums[i]) cnt++;
+
+        //     else cnt--;
+        // }
+
+        // return ele;
+
+
+
+
+
+        //verification...
+        // cnt=0;
+        // for(int i=0;i<n;i++){
+        //     if(ele==nums[i]) cnt++;
+        // }
+
+        // return (cnt>(n/2) ? ele : 0);
+    }
+};
